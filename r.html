@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Piyush ❤️ Garima</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- WhatsApp Preview -->
+<meta property="og:title" content="Garima 💖 | A Surprise for You">
+<meta property="og:description" content="Piyush has a small cute question for you 🌹">
+<meta property="og:image" content="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 24px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+img {
+  width: 100%;
+  border-radius: 18px;
+}
+
+h2 {
+  color: #ff4d6d;
+  margin: 10px 0;
+}
+
+p {
+  color: #444;
+  font-size: 15px;
+}
+
+.shayari {
+  font-size: 14px;
+  color: #ff4d6d;
+  margin: 8px 0;
+}
+
+.buttons {
+  margin-top: 18px;
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 11px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  left: 30px;
+  animation: pulse 1.5s infinite;
+}
+
+#no {
+  background: #999;
+  color: white;
+  right: 30px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.music-btn {
+  margin-top: 10px;
+  background: #ff4d6d;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Roses */
+.rose {
+  position: fixed;
+  top: -40px;
+  font-size: 22px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* YES SCREEN */
+#yesScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  z-index: 5;
+  text-align: center;
+}
+
+#yesScreen h1 {
+  font-size: 32px;
+}
+
+#yesScreen p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <h2>Garima 💖</h2>
+
+  <p>Piyush tumse ek chhota sa sawal poochhna chahta hai 👉👈</p>
+
+  <div class="shayari">
+    "Tumhari ek muskaan kaafi hai,<br>
+    Mere saare din ko khaas banane ke liye 💕"
+  </div>
+
+  <h2>Will you be my Valentine? 🌹</h2>
+
+  <button class="music-btn" onclick="playMusic()">Play Music 🎵</button>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+    <button id="no" onmouseover="moveNo()">No 🙈</button>
+  </div>
+</div>
+
+<div id="yesScreen">
+  <h1>She said YES 💍</h1>
+  <p>
+    Piyush ❤️ Garima<br><br>
+    Chalo date pe chalein? 📅<br>
+    14 Feb ko pakka? 😍✨
+  </p>
+</div>
+
+<script>
+function playMusic() {
+  document.getElementById("bgm").play();
+}
+
+function yesClicked() {
+  document.getElementById("yesScreen").style.display = "flex";
+  document.getElementById("bgm").play();
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 80 - 40;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Falling roses
+setInterval(() => {
+  const rose = document.createElement("div");
+  rose.className = "rose";
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.animationDuration = 3 + Math.random() * 3 + "s";
+  document.body.appendChild(rose);
+  setTimeout(() => rose.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
